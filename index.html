@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mon site</title>
+</head>
+<body>
+  <h1>Hello 👋</h1>
+  <button onclick="download()">Télécharger un fichier</button>
+
+  <script>
+    function download() {
+      const blob = new Blob(["Salut depuis un blob !"], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "fichier.txt";
+      a.click();
+    }
+  </script>
+</body>
+</html>
